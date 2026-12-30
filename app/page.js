@@ -2,43 +2,20 @@ import Image from "next/image";
 import Header from "./components/Header";
 import Reveal from "./components/Reveal";
 import EnquiryForm from "./components/EnquiryForm";
-import Logo from "./components/Logo";
+import EnquiryPopup from "./components/EnquiryPopup";
 import Stage3D from "./components/Stage3D";
 import Tilt from "./components/Tilt";
 import Podium from "./components/Podium";
 import Cube3D from "./components/Cube3D";
 import { bags, gifts, turntable } from "./lib/products";
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, whatsappLink } from "./lib/contact";
+import Link from "next/link";
+import { Icon, icons } from "./components/Icons";
+import { TopBar, SiteFooter, FloatingWhatsApp } from "./components/SiteChrome";
+import Faq, { JsonLd, faqSchema } from "./components/Faq";
+import { cities, homeFaqs } from "./lib/cities";
+import { SITE_URL } from "./lib/site";
+import { ADDRESS_LINES, EMAIL, MAP_EMBED, MAP_LINK, PHONE_DISPLAY, PHONE_TEL, TEAM, whatsappLink } from "./lib/contact";
 
-/* ---------- icons ---------- */
-const Icon = ({ d, className = "h-6 w-6" }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-    {d}
-  </svg>
-);
-const icons = {
-  box: <><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></>,
-  tag: <><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z" /><circle cx="7.5" cy="7.5" r="1.5" /></>,
-  bolt: <><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></>,
-  handshake: <><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4L13 7" /><path d="M3 11 8 6l3 1 2-1" /><path d="m7 14 2 2M9 12l2 2M3 11l4 4" /><path d="m21 11-3-3" /></>,
-  gift: <><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v9h14v-9M12 8v13" /><path d="M12 8S10.5 3 8 4s0 4 4 4ZM12 8s1.5-5 4-4 0 4-4 4Z" /></>,
-  bottle: <><path d="M10 2h4v3l1.5 2.5V21a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V7.5L10 5V2Z" /><path d="M8.5 12h7" /></>,
-  book: <><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2V3Z" /><path d="M5 19a2 2 0 0 1 2-2h12M9 7h6" /></>,
-  star: <><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></>,
-  phone: <><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z" /></>,
-  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
-  chat: <><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.4L4 20Z" /></>,
-  arrow: <><path d="M5 12h14M13 6l6 6-6 6" /></>,
-  check: <><path d="M9 12l2 2 4-4" /><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" /></>,
-  truck: <><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></>,
-  home: <><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10M10 20v-6h4v6" /></>,
-  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18" /></>,
-  store: <><path d="M4 10v10h16V10" /><path d="M3 10l2-6h14l2 6c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3Z" /><path d="M10 20v-5h4v5" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /><path d="m10 15 1.5 1.5L15 13" /></>,
-  cap: <><path d="M2 9l10-5 10 5-10 5L2 9Z" /><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6" /></>,
-  rocket: <><path d="M12 15l-3-3c1.5-4.5 5-8 10-8 0 5-3.5 8.5-8 10Z" /><path d="M9 12H5l2-4h4M12 15v4l4-2v-4" /><path d="M6 16c-1.5 1-2 3-2 4 1 0 3-.5 4-2" /></>,
-  megaphone: <><path d="M3 10v4h4l8 5V5L7 10H3Z" /><path d="M18 9a4 4 0 0 1 0 6M7 14l1 6h3l-1-5" /></>,
-};
 
 /* Product cut-out with a soft contact shadow */
 function Product({ item, className = "", style, sizes = "(min-width: 1024px) 380px, 70vw" }) {
@@ -208,22 +185,32 @@ const fan = [
 ];
 
 /* ---------- page ---------- */
+const homeSchema = [
+  faqSchema(homeFaqs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Manas Bags",
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/icon.svg`,
+    telephone: PHONE_TEL,
+    email: EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "70A, First Floor, Main Rama Road, Opp. Kirti Nagar Metro Station",
+      addressLocality: "New Delhi",
+      postalCode: "110015",
+      addressCountry: "IN",
+    },
+    areaServed: cities.map((c) => ({ "@type": "City", name: c.city })),
+  },
+];
+
 export default function Home() {
   return (
     <>
-      {/* Top bar */}
-      <div className="border-b border-line">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 text-xs sm:px-8">
-          <p className="flex items-center gap-2 font-medium text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-            Ready stock · Bulk orders welcome · Custom branding available
-          </p>
-          <a href={`tel:${PHONE_TEL}`} className="hidden shrink-0 font-bold text-ink hover:text-brand sm:block">
-            {PHONE_DISPLAY}
-          </a>
-        </div>
-      </div>
-
+      <JsonLd data={homeSchema} />
+      <TopBar />
       <Header />
 
       <main id="top" className="flex-1 overflow-x-clip">
@@ -247,19 +234,20 @@ export default function Home() {
 
               {/* headline with an inline product chip */}
               <Reveal delay={100}>
-                <h1 className="mt-8 font-display text-[3rem] font-bold leading-[1.04] tracking-[-0.03em] text-ink sm:text-[4.4rem]">
-                  Bags built
+                <h1 className="mt-8 font-display text-[2.55rem] font-bold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[3.6rem] lg:text-[3.3rem] xl:text-[3.75rem]">
+                  Bulk Bags and
                   <br />
-                  for every{" "}
+                  Corporate Gifts,
+                  <br />
+                  Built for Every{" "}
                   <span className="relative top-[-0.06em] inline-flex h-[0.82em] w-[1.5em] items-center justify-center overflow-hidden rounded-full border-2 border-amber bg-white align-middle">
                     <Image src={bags.laptop1.src} alt="" width={bags.laptop1.w} height={bags.laptop1.h} sizes="90px" className="h-[78%] w-auto" />
                   </span>
                   <br />
                   <span className="relative inline-block text-brand">
-                    journey
+                    Journey
                     <span className="absolute -bottom-[0.16em] left-[0.35em] right-0 h-[0.09em] rounded-full bg-amber" aria-hidden="true" />
                   </span>
-                  <span className="text-amber">.</span>
                 </h1>
               </Reveal>
 
@@ -792,6 +780,69 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ================= CITIES WE SUPPLY ================= */}
+        <section id="cities" className="scroll-mt-24 border-t border-line py-14 lg:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="grid items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <SectionHead eyebrow="Delivery Network" title="Cities We" accent="Supply" />
+              </div>
+              <Reveal delay={100} className="lg:col-span-5">
+                <p className="leading-relaxed text-muted">
+                  Manas Bags supplies and delivers bulk orders of{" "}
+                  <span className="font-semibold text-ink">100 pieces or more</span>. Choose your city:
+                </p>
+              </Reveal>
+            </div>
+
+            <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              {cities.map((c, i) => (
+                <Reveal as="li" key={c.slug} delay={(i % 5) * 60}>
+                  <Link
+                    href={`/${c.slug}/`}
+                    className={`extrude ${i % 2 ? "extrude-red" : ""} group flex h-full flex-col rounded-2xl border-2 border-ink bg-white p-5`}
+                  >
+                    <span className="flex items-center justify-between">
+                      <HexBadge red={i % 2 === 1} size="h-11 w-11">
+                        <span className="font-display text-xs font-bold">{String(i + 1).padStart(2, "0")}</span>
+                      </HexBadge>
+                      <Icon d={icons.arrow} className="h-5 w-5 text-brand transition group-hover:translate-x-1" />
+                    </span>
+                    <span className="mt-5 block font-display text-xl font-bold text-ink">{c.city}</span>
+                    <span className="mt-1 block text-xs leading-snug text-muted">{c.h1}</span>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+
+            <Reveal className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted">
+              <span className="flex items-center gap-2"><Icon d={icons.pin} className="h-4 w-4 text-brand" /> Head office: Kirti Nagar, New Delhi</span>
+              <span className="flex items-center gap-2"><Icon d={icons.truck} className="h-4 w-4 text-brand" /> Supplied &amp; delivered to your address</span>
+              <span className="flex items-center gap-2"><Icon d={icons.box} className="h-4 w-4 text-brand" /> Minimum 100 pieces</span>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ================= FAQ ================= */}
+        <section id="faq" className="scroll-mt-24 border-t border-line py-14 lg:py-20">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <SectionHead eyebrow="FAQ" title="Questions," accent="answered." />
+                <Reveal delay={100}>
+                  <p className="mt-5 leading-relaxed text-muted">Still unsure? Talk to our team directly.</p>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-3d mt-7 inline-flex items-center gap-3 rounded-2xl bg-brand px-7 py-4 font-bold text-white">
+                    <Icon d={icons.chat} className="h-5 w-5" /> WhatsApp {PHONE_DISPLAY}
+                  </a>
+                </Reveal>
+              </div>
+            </div>
+            <Reveal delay={100} className="lg:col-span-8">
+              <Faq items={homeFaqs} />
+            </Reveal>
+          </div>
+        </section>
+
         {/* ================= CONTACT ================= */}
         <section id="contact" className="scroll-mt-24 pb-14 lg:pb-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -805,35 +856,103 @@ export default function Home() {
                   <p className="mt-5 leading-relaxed text-muted">
                     Tell us what you need and we&apos;ll come back with designs, pricing and timelines.
                   </p>
-                  <ul className="mt-10 space-y-4">
-                    {[
-                      { icon: "phone", label: "Call us", value: PHONE_DISPLAY, href: `tel:${PHONE_TEL}` },
-                      { icon: "chat", label: "WhatsApp", value: PHONE_DISPLAY, href: whatsappLink(), ext: true },
-                      { icon: "mail", label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
-                    ].map((c) => (
-                      <li key={c.label}>
+                  {/* head office */}
+                  <div className="mt-10 rounded-2xl border-2 border-ink p-5">
+                    <div className="flex items-start gap-4">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-[0_4px_0_#8f1820]">
+                        <Icon d={icons.pin} className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand">Head Office</p>
+                        <address className="mt-1.5 not-italic leading-relaxed text-ink">
+                          <span className="block font-semibold">Manas Bags</span>
+                          {ADDRESS_LINES.map((l) => (
+                            <span key={l} className="block text-sm text-muted">{l}</span>
+                          ))}
+                        </address>
                         <a
-                          href={c.href}
-                          {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="group flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-brand"
+                          href={MAP_LINK}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline"
                         >
-                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-amber text-amber-deep transition group-hover:border-brand group-hover:text-brand">
-                            <Icon d={icons[c.icon]} className="h-5 w-5" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted">{c.label}</span>
-                            <span className="block truncate font-semibold">{c.value}</span>
-                          </span>
+                          Get directions <Icon d={icons.arrow} className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* team */}
+                  <p className="mt-8 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-muted">Talk to our team</p>
+                  <ul className="mt-3 space-y-3">
+                    {TEAM.map((t) => (
+                      <li key={t.name} className="flex items-center gap-3 rounded-2xl border border-line p-3 pl-4 transition hover:border-ink">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-amber text-amber-deep">
+                          <Icon d={icons.user} className="h-5 w-5" />
+                        </span>
+                        <a href={`tel:${t.tel}`} className="min-w-0 flex-1">
+                          <span className="block font-semibold text-ink">{t.name}</span>
+                          <span className="block text-sm text-muted">{t.display}</span>
+                        </a>
+                        <a
+                          href={`tel:${t.tel}`}
+                          aria-label={`Call ${t.name}`}
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink text-ink transition hover:border-brand hover:bg-brand hover:text-white"
+                        >
+                          <Icon d={icons.phone} className="h-4 w-4" />
+                        </a>
+                        <a
+                          href={whatsappLink("Hello Manas Bags, I'd like to enquire about bulk orders.", t.wa)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`WhatsApp ${t.name}`}
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-ink text-ink transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+                        >
+                          <Icon d={icons.chat} className="h-4 w-4" />
                         </a>
                       </li>
                     ))}
                   </ul>
+
+                  <a href={`mailto:${EMAIL}`} className="group mt-6 flex items-center gap-3 text-sm font-semibold text-ink hover:text-brand">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-amber text-amber-deep transition group-hover:border-brand group-hover:text-brand">
+                      <Icon d={icons.mail} className="h-5 w-5" />
+                    </span>
+                    <span className="break-all">{EMAIL}</span>
+                  </a>
                 </div>
                 <div className="p-8 sm:p-12 lg:col-span-7">
                   <h3 className="font-display text-3xl font-semibold">Request a quote</h3>
-                  <p className="mt-2 text-sm text-muted">Fill this in and WhatsApp opens with your enquiry ready to send.</p>
+                  <p className="mt-2 text-sm text-muted">Fill this in and our team will call you back with designs and pricing.</p>
                   <div className="mt-10">
-                    <EnquiryForm />
+                    <EnquiryForm source="Home · contact section" />
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* map */}
+            <Reveal className="mt-10">
+              <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink">
+                <iframe
+                  src={MAP_EMBED}
+                  title="Manas Bags head office location on Google Maps"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block h-[360px] w-full border-0 sm:h-[420px]"
+                />
+                <div className="pointer-events-none absolute inset-x-4 bottom-4 sm:inset-x-auto sm:left-6 sm:bottom-6">
+                  <div className="pointer-events-auto flex max-w-sm items-start gap-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-[6px_6px_0_#e3a33b]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+                      <Icon d={icons.pin} className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="font-display font-semibold text-ink">Visit our head office</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{ADDRESS_LINES.join(", ")}</p>
+                      <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">
+                        Open in Google Maps <Icon d={icons.arrow} className="h-4 w-4" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -842,92 +961,9 @@ export default function Home() {
         </section>
       </main>
 
-      {/* ================= FOOTER ================= */}
-      <footer className="relative overflow-hidden bg-ink text-white">
-        {/* brand stripe: red + amber, echoing the logo */}
-        <div className="flex h-1.5" aria-hidden="true">
-          <span className="flex-[3] bg-brand" />
-          <span className="flex-1 bg-amber" />
-        </div>
-
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Logo light />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
-              Premium bags and corporate gifts for businesses, retailers and teams. Ready stock, bulk supply and
-              custom branding — all under one roof.
-            </p>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-3d mt-8 inline-flex items-center gap-3 rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-white"
-            >
-              Chat on WhatsApp <Icon d={icons.arrow} className="h-4 w-4" />
-            </a>
-          </div>
-          <div className="lg:col-span-3">
-            <p className="eyebrow !text-amber">Collections</p>
-            <ul className="mt-5 space-y-3 text-sm text-white/65">
-              {["Laptop Bags", "Travel Bags", "Backpacks", "Gym Bags", "Corporate Gifts"].map((l) => (
-                <li key={l}>
-                  <a href={l === "Corporate Gifts" ? "#corporate" : "#collections"} className="transition hover:text-amber">{l}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="eyebrow !text-amber">Contact</p>
-            <ul className="mt-5 space-y-4 text-sm text-white/65">
-              {[
-                { icon: "phone", value: PHONE_DISPLAY, href: `tel:${PHONE_TEL}` },
-                { icon: "mail", value: EMAIL, href: `mailto:${EMAIL}` },
-                { icon: "chat", value: "Chat on WhatsApp", href: whatsappLink(), ext: true },
-              ].map((c) => (
-                <li key={c.icon}>
-                  <a
-                    href={c.href}
-                    {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-center gap-3 transition hover:text-amber"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-amber transition group-hover:border-amber">
-                      <Icon d={icons[c.icon]} className="h-4 w-4" />
-                    </span>
-                    <span className="break-all">{c.value}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <p
-          className="select-none overflow-hidden whitespace-nowrap px-5 text-center text-[14vw] font-extrabold uppercase leading-[0.85] tracking-tighter text-transparent opacity-25 [-webkit-text-stroke:1.5px_var(--color-amber)]"
-          aria-hidden="true"
-        >
-          Manas Bags
-        </p>
-
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-white/45 sm:flex-row sm:justify-between sm:px-8">
-            <p>© Manas Bags. All rights reserved.</p>
-            <p>Ready stock · Bulk orders welcome · Custom branding</p>
-          </div>
-        </div>
-      </footer>
-
-      {/* Floating WhatsApp */}
-      <a
-        href={whatsappLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Manas Bags on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_0_#128C4B] transition hover:-translate-y-0.5"
-      >
-        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
-          <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z" />
-        </svg>
-      </a>
+      <SiteFooter />
+      <FloatingWhatsApp />
+      <EnquiryPopup source="Home · popup" />
     </>
   );
 }

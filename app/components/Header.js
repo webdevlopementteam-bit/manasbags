@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 
 const links = [
-  { href: "#collections", label: "Collections" },
-  { href: "#corporate", label: "Corporate Gifting" },
-  { href: "#why", label: "Why Manas" },
-  { href: "#process", label: "How It Works" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#collections", label: "Collections" },
+  { href: "/#corporate", label: "Corporate Gifting" },
+  { href: "/#why", label: "Why Manas" },
+  { href: "/#process", label: "How It Works" },
+  { href: "/#cities", label: "Cities" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -31,7 +32,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="Manas Bags home">
+        <a href="/" aria-label="Manas Bags home">
           <Logo />
         </a>
 
@@ -49,7 +50,7 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark sm:inline-block"
           >
             Request a Quote
@@ -90,7 +91,7 @@ export default function Header() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-6 block rounded-full bg-brand py-4 text-center text-sm font-semibold text-white"
           >

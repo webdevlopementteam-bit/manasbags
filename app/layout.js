@@ -1,5 +1,6 @@
 import { Outfit, Manrope } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "./lib/site";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -12,26 +13,20 @@ const manrope = Manrope({
 });
 
 export const metadata = {
-  title: "Manas Bags — Premium Bags & Corporate Gifts | Wholesale & Bulk Supply",
+  metadataBase: new URL(SITE_URL),
+  title: "Bulk Bags & Corporate Gifts Supplier | Manas Bags",
   description:
-    "Manas Bags supplies premium travel bags, laptop bags, backpacks, gym bags and corporate gift sets. Ready stock, wholesale pricing, bulk orders and custom branding.",
-  keywords: [
-    "Manas Bags",
-    "wholesale bags",
-    "bulk bags supplier",
-    "laptop bags",
-    "travel bags",
-    "backpacks",
-    "gym bags",
-    "corporate gifts",
-    "custom branded bags",
-  ],
+    "Manas Bags supplies laptop bags, backpacks, travel bags, gym bags and corporate gifts with your logo. Minimum 100 pieces, delivered. Get a quote.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Manas Bags — Bags for Every Journey",
+    title: "Bulk Bags & Corporate Gifts Supplier | Manas Bags",
     description:
-      "Premium bags and corporate gifts. Ready stock, bulk orders and custom branding.",
+      "Laptop bags, backpacks, travel bags, gym bags and corporate gifts with your logo. Minimum 100 pieces, delivered.",
+    url: "/",
     images: ["/bags/laptop-1.png"],
     type: "website",
+    siteName: "Manas Bags",
+    locale: "en_IN",
   },
 };
 
